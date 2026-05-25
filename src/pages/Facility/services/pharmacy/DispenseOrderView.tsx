@@ -5,6 +5,7 @@ import {
   ExternalLinkIcon,
   EyeIcon,
   PauseCircle,
+  PencilIcon,
   PlayCircle,
   PrinterIcon,
   RotateCcw,
@@ -217,7 +218,7 @@ export function DispenseOrderView({
     return active.sort(
       (a, b) =>
         new Date(b.created_date).getTime() - new Date(a.created_date).getTime(),
-    )[0];
+    )[0] as InvoiceRead | undefined;
   }, [relatedInvoices]);
 
   const hasBalancedInvoice = useMemo(
@@ -571,6 +572,17 @@ export function DispenseOrderView({
               <PrinterIcon className="size-4" />
               {t("print")}
             </Button> */}
+            {!activeInvoice && (
+              <Button variant="outline" disabled={isUpdatingStatus} asChild>
+                <Link
+                  href={`/facility/${facilityId}/locations/${locationId}/medication_requests/patient/${dispenseOrder.patient.id}/bill/dispense_order/${dispenseOrderId}`}
+                  basePath="/"
+                >
+                  <PencilIcon />
+                  {t("edit_dispense")}
+                </Link>
+              </Button>
+            )}
             {hasOnHoldDispenses ? (
               <Button
                 variant="outline"
